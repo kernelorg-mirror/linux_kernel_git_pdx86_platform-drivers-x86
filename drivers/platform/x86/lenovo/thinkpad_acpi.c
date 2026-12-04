@@ -3870,7 +3870,9 @@ static bool hotkey_notify_8xxx(const u32 hkey, bool *send_acpi_ev)
 	switch (hkey) {
 	case TP_HKEY_EV_TRACK_DOUBLETAP:
 		/* Only send event if doubletap is enabled */
-		if (!tp_features.trackpoint_doubletap_enable)
+		if (tp_features.trackpoint_doubletap_enable)
+			tpacpi_input_send_key(hkey, send_acpi_ev);
+		else
 			*send_acpi_ev = false;
 		return true;
 	default:
